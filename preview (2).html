@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amey Saraf for Layerpath</title>
+  <style>
+    :root{
+      --bg:#080908;
+      --ink:#f5f2ea;
+      --muted:#aaa79d;
+      --soft:#ded8c8;
+      --line:rgba(245,242,234,.12);
+      --panel:rgba(255,255,255,.045);
+      --panel2:rgba(255,255,255,.075);
+      --green:#bfff68;
+      --mint:#80f5cb;
+      --blue:#91b5ff;
+      --radius:24px;
+      --max:1080px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(191,255,104,.13), transparent 28%),
+        radial-gradient(circle at 90% 12%, rgba(128,245,203,.11), transparent 26%),
+        linear-gradient(180deg,#080908 0%,#0c0d0d 55%,#070807 100%);
+      color:var(--ink);
+      letter-spacing:-.015em;
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:34px 22px 70px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:52px;color:var(--muted);font-size:14px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .mark{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--mint));box-shadow:0 0 28px rgba(191,255,104,.35)}
+    .nav-note{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch;margin-bottom:24px}
+    .card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);box-shadow:0 24px 70px rgba(0,0,0,.22)}
+    .hero-main{padding:42px;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035))}
+    .hero-main:after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;background:radial-gradient(circle,rgba(191,255,104,.14),transparent 68%);pointer-events:none}
+    .eyebrow{color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:600;margin-bottom:20px}
+    h1{font-size:clamp(38px,5.6vw,66px);line-height:1.01;letter-spacing:-.055em;margin:0;max-width:760px;font-weight:650}
+    .hero-copy{font-size:17px;color:var(--muted);max-width:720px;margin:22px 0 0}
+    .hero-side{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:rgba(255,255,255,.035)}
+    .mini-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-weight:600;margin-bottom:12px}
+    .side-title{font-size:28px;line-height:1.12;letter-spacing:-.04em;margin:0;font-weight:620;color:var(--soft)}
+    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .stat{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(0,0,0,.18)}
+    .stat b{display:block;font-size:23px;letter-spacing:-.04em;font-weight:650;margin-bottom:4px}
+    .stat span{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+    section{padding:34px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:18px}
+    h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;letter-spacing:-.045em;font-weight:640}
+    .section-head p{color:var(--muted);max-width:430px;margin:0;font-size:15px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .grid.two{grid-template-columns:repeat(2,1fr)}
+    .box{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:20px;min-height:148px}
+    .box h3{font-size:17px;line-height:1.25;margin:0 0 10px;font-weight:620;letter-spacing:-.02em}
+    .box p,.box li{font-size:14px;color:var(--muted);margin:0}
+    .box ul{margin:0;padding-left:18px;display:grid;gap:7px}
+    .accent{color:var(--green)}
+    .band{border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(191,255,104,.08),rgba(255,255,255,.035) 45%,rgba(145,181,255,.06));padding:28px}
+    .band p{font-size:clamp(24px,3.5vw,40px);line-height:1.1;letter-spacing:-.045em;margin:0;font-weight:560;color:var(--soft)}
+    .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .phase{border:1px solid var(--line);border-radius:22px;padding:20px;background:rgba(255,255,255,.04)}
+    .phase small{display:block;color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:650;margin-bottom:12px}
+    .phase h3{margin:0 0 10px;font-size:20px;font-weight:620;letter-spacing:-.03em}
+    .phase p{color:var(--muted);font-size:14px;margin:0}
+    .proof{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px}
+    .proof-intro{padding:26px;border:1px solid var(--line);border-radius:26px;background:rgba(255,255,255,.04)}
+    .proof-intro h2{margin-bottom:14px}
+    .proof-intro p{color:var(--muted);margin:0;font-size:15px}
+    .note{border:1px solid rgba(191,255,104,.22);background:rgba(191,255,104,.055);border-radius:24px;padding:22px;color:var(--soft)}
+    .note p{margin:0;color:var(--muted);font-size:14.5px}
+    .note strong{color:var(--ink);font-weight:620}
+    footer{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:900px){.hero,.proof,.grid,.grid.two,.timeline{grid-template-columns:1fr}.hero-main{padding:30px}.section-head{display:block}.section-head p{margin-top:10px}.nav{align-items:flex-start;flex-direction:column}h1{font-size:44px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand"><span class="mark"></span><span>Amey Saraf x Layerpath</span></div>
+      <div class="nav-note">Growth, GTM, content systems, AI workflows</div>
+    </nav>
+
+    <header class="hero">
+      <div class="card hero-main">
+        <div class="eyebrow">A focused note for Vinay</div>
+        <h1>How I can help Layerpath build a sharper GTM engine.</h1>
+        <p class="hero-copy">We had explored a possible partnership while I was at GTMDialogues. I’m now exploring early-stage SaaS growth roles, and Layerpath feels close to the kind of work I do best: turning a strong product into repeatable demand, content, CRM, outbound and market education systems.</p>
+      </div>
+      <aside class="card hero-side">
+        <div>
+          <div class="mini-label">My positioning</div>
+          <p class="side-title">Full-stack B2B SaaS growth operator. Hands-on enough to ship. Strategic enough to build systems.</p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><b>15K+</b><span>SaaS founder and GTM ecosystem scaled from 1.5K</span></div>
+          <div class="stat"><b>100+</b><span>B2B SaaS programs, campaigns and partner-led motions supported</span></div>
+          <div class="stat"><b>25+</b><span>Partners and sponsors managed with reporting discipline</span></div>
+          <div class="stat"><b>US GTM</b><span>Sales enablement SaaS, ABM-style campaigns, webinars, blogs</span></div>
+        </div>
+      </aside>
+    </header>
+
+    <section class="band">
+      <p>I would help Layerpath move from product-led explanation to demand-led GTM: clearer positioning, sharper content, stronger inbound, better outbound, and a system that converts website interest into pipeline learning.</p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>What I can own</h2>
+        <p>These are the workstreams I would be useful on from day one.</p>
+      </div>
+      <div class="grid">
+        <div class="box"><h3>Founder-led content</h3><p>Turn Vinay’s thinking into LinkedIn posts, X threads, short videos, GTM teardown posts, newsletters and opinion-led content that builds trust with SaaS buyers.</p></div>
+        <div class="box"><h3>Demand generation</h3><p>Build campaigns around demo qualification, product education, sales efficiency, buyer intent and pipeline quality instead of generic interactive demo messaging.</p></div>
+        <div class="box"><h3>CRM and lead follow-up</h3><p>Create a simple operating layer for lead source tracking, segmentation, follow-ups, nurture paths, demo intent scoring and weekly pipeline visibility.</p></div>
+        <div class="box"><h3>Inbound and SEO</h3><p>Build high-intent pages and content around demo automation, sales demo qualification, product tours, buyer education and website conversion.</p></div>
+        <div class="box"><h3>Outbound and ABM support</h3><p>Write ICP-specific outbound angles for founders, sales leaders, RevOps, product marketers, customer success and PLG teams.</p></div>
+        <div class="box"><h3>Partner and community motion</h3><p>Use SaaS, GTM, sales enablement and product marketing communities to test messaging, create distribution and identify qualified conversations.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>90 day operating plan</h2>
+        <p>A practical plan to create signal fast without waiting for a large marketing team.</p>
+      </div>
+      <div class="timeline">
+        <div class="phase"><small>Days 1 to 30</small><h3>Clarify and ship</h3><p>ICP map, website messaging audit, sales conversation review, content calendar, CRM tracking basics, first founder posts, first outbound angles and first landing page tests.</p></div>
+        <div class="phase"><small>Days 31 to 60</small><h3>Build repeatable motion</h3><p>Launch SEO pages, comparison content, a demo waste calculator, segmented nurture flows, community listening loop and weekly founder-led distribution.</p></div>
+        <div class="phase"><small>Days 61 to 90</small><h3>Measure and compound</h3><p>Track website conversion, source quality, demo intent, reply rates, content-assisted conversations, partner leads and top buyer objections. Double down on what creates pipeline.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Experiments I would run</h2>
+        <p>Small, useful tests that can produce signal quickly.</p>
+      </div>
+      <div class="grid two">
+        <div class="box"><h3>Demo waste calculator</h3><p>A simple tool showing how many hours and dollars teams lose every month on unqualified demo requests.</p></div>
+        <div class="box"><h3>Founder teardown series</h3><p>Weekly posts breaking down how SaaS companies lose website buyers between forms, chatbots, demos and sales calendars.</p></div>
+        <div class="box"><h3>ICP-specific demo journeys</h3><p>Separate buyer paths for founders, AEs, RevOps, product marketers, CS leaders and PLG teams.</p></div>
+        <div class="box"><h3>Comparison content</h3><p>Content around Path AI vs forms, chatbots, SDR qualification, static demos and generic interactive demo tools.</p></div>
+        <div class="box"><h3>Buyer question mining</h3><p>Pull questions from LinkedIn, Reddit, SaaS communities and sales forums to create content and outbound angles.</p></div>
+        <div class="box"><h3>Weekly intent digest</h3><p>Turn common buyer questions and qualification patterns into sales insights, nurture content and product feedback.</p></div>
+      </div>
+    </section>
+
+    <section class="proof">
+      <div class="proof-intro">
+        <h2>What I have done</h2>
+        <p>My background is not only community or events. The stronger pattern is building GTM systems across content, CRM, inbound, outbound, partnerships, reporting and AI-assisted execution.</p>
+      </div>
+      <div class="grid two">
+        <div class="box"><h3>GTM Buddy</h3><p>Worked on marketing for a B2B SaaS sales enablement product: ABM-style campaigns, blogs, webinars, podcasts and US-focused audience building.</p></div>
+        <div class="box"><h3>GTMX Ventures</h3><p>Scaled a SaaS founder and GTM ecosystem from 1,500 to 15,000+ members through content, email, partner campaigns and segmented engagement.</p></div>
+        <div class="box"><h3>The Robot Foundry</h3><p>Built AI-led content operations, website structure, stakeholder mapping, onboarding flows, CRM-style follow-ups, UTM tracking and analytics workflows.</p></div>
+        <div class="box"><h3>Early marketing work</h3><p>Worked across paid campaigns, landing pages, social content, lead generation, client reporting, multi-brand execution and team coordination.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>How I use AI</h2>
+        <p>A transparent note because this page itself was built with an AI-assisted workflow.</p>
+      </div>
+      <div class="note">
+        <p><strong>I use AI to scale thinking and execution, not to create generic content.</strong> My workflow uses tools like Claude, ChatGPT, Gemini, Perplexity, Canva AI, Notion AI and Make to speed up research, structure raw notes, create content systems, summarize feedback, build workflows and improve reporting. The judgment, positioning, edits and final call still stay with me. For a company like Layerpath, that matters because AI should help the GTM system compound, not flood the market with average posts.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <p>The simple version: I can help Layerpath write sharper, ship faster, track better, and turn product interest into repeatable GTM momentum.</p>
+    </section>
+
+    <footer>
+      <div><strong style="color:var(--ink);font-weight:620">Amey Saraf</strong><br/>B2B SaaS Growth and GTM Operator</div>
+      <div><a href="mailto:amey.saraf13@gmail.com">amey.saraf13@gmail.com</a><br/>Pune, India</div>
+    </footer>
+  </div>
+</body>
+</html>
